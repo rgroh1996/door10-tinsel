@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>=TINSEL(): ask a question in a cell</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Top Brand & Controls Ribbon -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">=TINSEL()</div>
+      <div>
+        <div class="brand-title">Ask a question in a cell</div>
+        <div class="brand-sub">Facts come from SQL, predictions from TabPFN-4. If the question is unclear, it asks back. Local copy of the Google Sheets add-on.</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <span id="engineStatusPill" class="status-pill">⚡ Connecting...</span>
+      <button id="btnToggleCopilot" class="btn-ribbon" title="Also ask a language model alone: it sees 12 rows, no SQL, no TabPFN">⚔ Compare: language model alone</button>
+      <button id="btnRevealTruth" class="btn-ribbon" style="display:none;" title="What was really sold in the held-out two weeks">🎯 Reveal actual outcomes</button>
+      <label class="btn-ribbon" style="display:inline-flex;align-items:center;gap:4px;">
+        ➕ Upload CSV/XLSX
+        <input id="fileUploadInput" type="file" accept=".csv,.xlsx,.xls" style="display:none;" />
+      </label>
+      <button id="btnExportXlsx" class="btn-ribbon">⬇ Export .XLSX</button>
+    </div>
+  </header>
+
+  <!-- Sheet Selector Tabs & 1-Click Preset Formulas -->
+  <div class="tabs-bar">
+    <div id="sheetTabs" class="sheet-tabs"></div>
+    <div id="presetStrip" class="preset-strip"></div>
+  </div>
+
+  <!-- Excel-Style Formula Bar -->
+  <div class="formula-bar">
+    <div id="cellAddrBox" class="cell-addr-box">L1</div>
+    <span class="fx-badge">fx</span>
+    <input
+      id="formulaInput"
+      class="formula-input"
+      type="text"
+      value='=TINSEL("Chance this item runs out before Dec 24")'
+      placeholder='=TINSEL("your question")'
+    />
+    <button id="btnRunCell" class="btn-primary" title="Evaluate formula on selected row or sheet">Run Formula ↵</button>
+    <button id="btnDragFill" class="btn-drag" title="Answer the question for every visible row">Drag-Fill Column ⤓</button>
+    <button id="btnResetEdits" class="btn-ribbon" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1;display:none;">↺ Reset Edits</button>
+  </div>
+
+  <!-- Sheet-Wide Summary Answer Banner (for Aggregate Lookups / Ambiguities / Out-of-Scope) -->
+  <div id="summaryBanner" class="summary-banner">
+    <div id="summaryLeft" class="summary-left"></div>
+    <div id="summaryRight" style="font-size:12px;color:#475569;"></div>
+  </div>
+
+  <!-- Main Workspace: grid and explanation panel -->
+  <div class="workspace">
+    <div class="grid-container">
+      <table class="sheet-grid">
+        <thead id="gridHead"></thead>
+        <tbody id="gridBody"></tbody>
+      </table>
+    </div>
+
+    <aside id="cellInspector" class="inspector">
+      <div class="insp-card">
+        <div class="insp-title">How this cell got its answer</div>
+        <div style="color:#475569;line-height:1.5;">
+          Pick a question above, press <b>Drag-Fill Column ⤓</b>, or click a cell. This panel shows the route, the SQL or the
+          predicted distribution, and how well the model did on held-back rows. Cells marked ✎ can be edited.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/grid.js"></script>
+</body>
+</html>

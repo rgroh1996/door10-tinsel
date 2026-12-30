@@ -1,0 +1,46 @@
+[project]
+name = "tinsel-grid"
+version = "0.1.0"
+description = "=TINSEL(): a spreadsheet formula that answers facts with SQL and predictions with TabPFN-4"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "duckdb>=1.2.2",
+    "pyarrow>=17.0.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "tabpfn-client>=0.11.6",
+    "python-dotenv>=1.0.1",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "python-multipart>=0.0.18",
+    "openpyxl>=3.1.5",
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "mcp>=1.2.0",
+    "matplotlib>=3.9.0",
+    "pillow>=11.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0"]
+
+[project.scripts]
+tinsel = "tinsel_grid.cli:main"
+tinsel-mcp = "tinsel_grid.mcp_server:main"
+tinsel-app = "tinsel_grid.server:main"
+tinsel-sheets = "tinsel_grid.sheets_launcher:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tinsel_grid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

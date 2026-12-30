@@ -1,0 +1,1634 @@
+{
+  "generated_at": "2026-12-29T11:44:00Z",
+  "llm_provider": "claude_cli",
+  "tabpfn_backend": "tabpfn4",
+  "total_wall_seconds": 63.1,
+  "total_tabpfn_tokens_spent": 218371,
+  "routing_60": {
+    "n_queries": 60,
+    "arms": {
+      "naive": {
+        "lookup": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "overall": {
+          "correct": 15,
+          "total": 60,
+          "accuracy": 0.25
+        },
+        "predict": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5
+        },
+        "compound": {
+          "correct": 0,
+          "total": 10,
+          "accuracy": 0.0
+        },
+        "audit": {
+          "correct": 0,
+          "total": 10,
+          "accuracy": 0.0
+        },
+        "ambiguous": {
+          "correct": 0,
+          "total": 10,
+          "accuracy": 0.0
+        },
+        "out_of_scope": {
+          "correct": 0,
+          "total": 10,
+          "accuracy": 0.0
+        }
+      },
+      "deterministic": {
+        "lookup": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "overall": {
+          "correct": 47,
+          "total": 60,
+          "accuracy": 0.7833
+        },
+        "predict": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "compound": {
+          "correct": 8,
+          "total": 10,
+          "accuracy": 0.8
+        },
+        "audit": {
+          "correct": 7,
+          "total": 10,
+          "accuracy": 0.7
+        },
+        "ambiguous": {
+          "correct": 6,
+          "total": 10,
+          "accuracy": 0.6
+        },
+        "out_of_scope": {
+          "correct": 6,
+          "total": 10,
+          "accuracy": 0.6
+        }
+      },
+      "tinsel_llm": {
+        "lookup": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "overall": {
+          "correct": 59,
+          "total": 60,
+          "accuracy": 0.9833
+        },
+        "predict": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "compound": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "audit": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "ambiguous": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9
+        },
+        "out_of_scope": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "median_det_latency_ms": 0.067,
+    "median_llm_latency_ms": 4440.9,
+    "queries": [
+      {
+        "id": "L01",
+        "sheet": "holiday_warehouse",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "This asks for recorded past sales, so it is a direct sum rather than a prediction. It counts units in 14-day windows starting in November 2011 for items with 'wood' in the name or category, assuming windows don't overlap; late-November windows may include December sales.",
+        "question": "How many wooden items were sold in November 2011?"
+      },
+      {
+        "id": "L02",
+        "sheet": "holiday_warehouse",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "This asks for a total of already-recorded units_sold_14d values for October 2011, so it is a direct aggregation with no modelling. SUM skips unrecorded (NULL) outcomes, and windows are assigned to October by period_start.",
+        "question": "What were the total completed units_sold_14d across all items in October 2011?"
+      },
+      {
+        "id": "L03",
+        "sheet": "holiday_warehouse",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "Units sold in November 2011 are recorded history, so summing and ranking them answers the question without a model. Sales are stored in 14-day windows, so this counts windows starting in November, which may extend into December.",
+        "question": "Which 5 products sold the most total units in November 2011?"
+      },
+      {
+        "id": "L04",
+        "sheet": "holiday_warehouse",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "The question asks for a sum of already-recorded stock_on_hand values over rows with a given window_status, so it is a direct fact lookup with nothing to predict.",
+        "question": "What is the total stock_on_hand across all OPEN_PRE_XMAS items right now?"
+      },
+      {
+        "id": "L05",
+        "sheet": "holiday_warehouse",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "unit_price_gbp is fully recorded, so this is a plain average over existing rows and needs no model. The open window is taken to be the rows where units_sold_14d is not yet recorded.",
+        "question": "What is the average unit_price_gbp of Wooden Toys & Games in the open pre-Christmas window?"
+      },
+      {
+        "id": "L06",
+        "sheet": "used_cars_market",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "\"Cheapest\" asks for the lowest recorded price among listings that match body style and mileage filters. All values are already in the sheet, so no model estimate is needed.",
+        "question": "Cheapest convertible under 30,000 miles"
+      },
+      {
+        "id": "L07",
+        "sheet": "used_cars_market",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "This is a count of recorded listings matching two existing attributes (make and leather_seats), so it can be read directly from the sheet without any modeling.",
+        "question": "How many Cadillac listings have leather seats?"
+      },
+      {
+        "id": "L08",
+        "sheet": "used_cars_market",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "The average listed price of 8-cylinder cars is an observed fact computed from price_usd values already recorded in the sheet, so no modeling is needed.",
+        "question": "What is the average listed price_usd of 8-cylinder cars?"
+      },
+      {
+        "id": "L09",
+        "sheet": "used_cars_market",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "price_usd is a recorded, fully populated column, so this is a direct read with no modeling. \"Row 12\" is read as the 12th data row, excluding the header (_row_index = 11).",
+        "question": "What is the exact listed price_usd of row 12?"
+      },
+      {
+        "id": "L10",
+        "sheet": "used_cars_market",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "Mileage, make and body style are recorded for every listing, so finding the 3 lowest-mileage Saab sedans is a plain filter and sort with nothing to estimate.",
+        "question": "Which 3 Saab sedans have the lowest mileage_mi?"
+      },
+      {
+        "id": "P01",
+        "sheet": "holiday_warehouse",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "predict",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks to estimate units_sold_14d for the open window, where the outcome has not been recorded yet. These missing values must be modelled with TabPFN-4 rather than looked up.",
+        "question": "Predict units_sold_14d for each item in the open pre-Christmas window."
+      },
+      {
+        "id": "P02",
+        "sheet": "holiday_warehouse",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "predict",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks to rank items by units sold in an upcoming window, which are unrecorded (`units_sold_14d` is missing for some rows). TabPFN-4 should estimate demand for those open rows and return the top 5.",
+        "question": "Which 5 items will sell the most units in the upcoming 14-day pre-Christmas period?"
+      },
+      {
+        "id": "P03",
+        "sheet": "holiday_warehouse",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "predict",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks to forecast 14-day demand that is not yet recorded in the open window, so units_sold_14d must be estimated for the Wooden Toys & Games rows where it is missing.",
+        "question": "Forecast expected 14-day demand for Wooden Toys & Games in the open window."
+      },
+      {
+        "id": "P04",
+        "sheet": "holiday_warehouse",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "predict",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks for demand over an upcoming 14-day window that has not been recorded, so units_sold_14d must be estimated for this SKU's open (NULL) row. The post-period restock audit is excluded because it is only known after the outcome and would leak it.",
+        "question": "How many units of SKU 22197 will we sell over the next 14 days?"
+      },
+      {
+        "id": "P05",
+        "sheet": "holiday_warehouse",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "predict",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks to estimate demand that is not yet recorded (`units_sold_14d` is missing) for Christmas Decor items, so it has to be modelled rather than looked up.",
+        "question": "Estimate upcoming pre-Christmas demand for Christmas Decor items where units_sold_14d is missing."
+      },
+      {
+        "id": "P06",
+        "sheet": "holiday_warehouse",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks for 14-day unit demand in the open window, where `units_sold_14d` is not yet recorded. TabPFN-4 should estimate it for each open Kitchen & Tea Gifts item.",
+        "question": "What is the predicted 14-day unit demand for Kitchen & Tea Gifts in the open window?"
+      },
+      {
+        "id": "P07",
+        "sheet": "used_cars_market",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks for the selling price of a hypothetical car that is not a recorded listing, so price_usd must be estimated conditional on the stated attributes. Unspecified features (doors, cruise control, premium sound) are left unset.",
+        "question": "Predict what a hypothetical 6-cylinder Saab convertible with 18,000 miles and leather seats would sell for."
+      },
+      {
+        "id": "P08",
+        "sheet": "used_cars_market",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks for the price of a hypothetical new listing that isn't recorded in the sheet, so TabPFN-4 should estimate price_usd from the stated attributes. Premium sound was not specified, and 4 doors is assumed for a sedan.",
+        "question": "Estimate the expected price_usd of a new listing: 8-cylinder Cadillac sedan with 10,000 miles, cruise control, and leather."
+      },
+      {
+        "id": "P09",
+        "sheet": "used_cars_market",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks for the price of a hypothetical car that is not recorded in the sheet, so price_usd must be estimated from comparable listings. The stated attributes (Chevy, hatchback, 4 cylinders, 42,000 miles, no leather) define the new item, and unspecified features are left unset.",
+        "question": "Forecast the market selling price for a hypothetical 4-cylinder Chevy hatchback with 42,000 miles and no leather."
+      },
+      {
+        "id": "P10",
+        "sheet": "used_cars_market",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks for the price of a hypothetical, unlisted car, so no recorded value in the sheet can answer it. TabPFN-4 should estimate price_usd from the stated make, body style, cylinders and mileage, leaving unspecified features unset.",
+        "question": "What price would TabPFN predict for an unlisted 6-cylinder Pontiac coupe with 25,000 miles?"
+      },
+      {
+        "id": "C01",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "compound",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Run-out risk has no column of its own, so it means comparing known supply (stock on hand plus confirmed inbound) with unrecorded 14-day demand. TabPFN-4 predicts that demand distribution and ranks open rows by the chance it exceeds supply.",
+        "question": "Which 5 items are most likely to run out before Dec 24?"
+      },
+      {
+        "id": "C02",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "compound",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "A stock-out has no target column of its own: it means unrecorded demand (units_sold_14d) for SKU 22197's open pre-Christmas window exceeds known supply. TabPFN-4 estimates the demand distribution and the probability that it is greater than stock on hand plus confirmed inbound.",
+        "question": "Chance SKU 22197 runs out of stock before the Christmas dispatch cutoff"
+      },
+      {
+        "id": "C03",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "compound",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Stockout risk has no target column of its own: it is the chance that unrecorded 14-day demand exceeds known stock on hand plus confirmed inbound. TabPFN-4 models the demand distribution for the open Wooden Toys & Games rows and ranks them by the probability of exceeding that supply.",
+        "question": "Which Wooden Toys & Games have the highest probability of stocking out before Dec 24?"
+      },
+      {
+        "id": "C04",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Stock and confirmed inbound are recorded, but pre-Christmas demand (units_sold_14d) is still missing for open items. TabPFN-4 must estimate the demand distribution and compare it with available supply to find the likely shortfalls.",
+        "question": "Which open items do not have enough stock_on_hand plus inbound_confirmed to cover pre-Christmas demand?"
+      },
+      {
+        "id": "C05",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "compound",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Stockout risk has no target column of its own. It requires comparing known supply (stock on hand plus confirmed inbound) against the predicted distribution of unrecorded 14-day demand for open Christmas Decor rows.",
+        "question": "Estimate the stockout probability for Christmas Decor items before Dec 24."
+      },
+      {
+        "id": "C06",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "predict",
+        "deterministic_route": "compound",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Run-out risk has no target column, so TabPFN-4 must predict unrecorded `units_sold_14d` demand and compare it with stock on hand plus confirmed inbound. The open window appears to end 2011-12-09, so this measures stockout risk for that 14-day window, not the whole period up to the 24th.",
+        "question": "Will SKU 22086 run out before the 24th given current stock and inbound deliveries?"
+      },
+      {
+        "id": "C07",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "compound",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Shortfall risk has no dedicated column: it is the probability that unrecorded 14-day demand (`units_sold_14d`) exceeds known supply (stock on hand plus confirmed inbound). I assume the open rows with missing demand are the pre-Christmas window.",
+        "question": "Rank the top 10 SKUs at risk of an inventory shortfall before Christmas."
+      },
+      {
+        "id": "C08",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "compound",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Depletion risk has no dedicated target column: it requires comparing known supply (on hand plus confirmed inbound) with unrecorded 14-day demand for open-window Kitchen & Tea Gifts. TabPFN-4 models that demand distribution and estimates the chance it exceeds available stock.",
+        "question": "Which Kitchen & Tea Gifts are in danger of depleting their available stock in the open window?"
+      },
+      {
+        "id": "C09",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "compound",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Stock-out risk has no recorded target column: it is the chance that unrecorded demand (units_sold_14d) exceeds known supply for SKU 22086 in the open window. TabPFN-4 estimates the demand distribution, which is then compared with stock on hand plus confirmed inbound.",
+        "question": "What is the probability that SKU 22086 runs out of stock before the cutoff?"
+      },
+      {
+        "id": "C10",
+        "sheet": "holiday_warehouse",
+        "category": "compound",
+        "expected": "compound",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "There is no recorded stockout column, so this requires comparing known supply (stock_on_hand + inbound_confirmed) against the unrecorded demand in units_sold_14d. TabPFN-4 estimates each open row's demand distribution and the probability that it exceeds available supply.",
+        "question": "Identify items whose pre-Christmas demand is likely to exceed stock_on_hand + inbound_confirmed."
+      },
+      {
+        "id": "A01",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "audit",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "KBB-0001 already has a recorded price with no missing features, so asking whether it is overpriced is a fair-value question. TabPFN-4 should hold this row out and compare its observed price with the price expected from similar cars.",
+        "question": "Is listing KBB-0001 overpriced compared to similar cars?"
+      },
+      {
+        "id": "A02",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "The price is already recorded, but judging whether it is fair requires comparing it with the price distribution TabPFN-4 expects for similar cars, with this row held out of context. \"Row 12\" is read as the 12th data row (_row_index = 11).",
+        "question": "Is the listed price_usd of row 12 fair given its make, body style, and mileage?"
+      },
+      {
+        "id": "A03",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "audit",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "All values, including price_usd, are already recorded, but 'overpriced relative to their peers' asks how each listed price compares with the fair value expected for similar cars. TabPFN-4 should score each listing held out of its training context and rank by the largest positive observed-minus-fair gap.",
+        "question": "Which 5 used cars are most overpriced relative to their peers?"
+      },
+      {
+        "id": "A04",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "audit",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "Every price is already recorded, but finding bargains means comparing each car's listed price with a counterfactual fair value conditional on its features. TabPFN-4 estimates this while holding each scored row out of its training context, and the most negative price-minus-fair gaps rank first.",
+        "question": "Which 5 cars are the biggest underpriced bargains below fair market value?"
+      },
+      {
+        "id": "A05",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "audit",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "This is a counterfactual on an existing, fully filled listing: it asks what KBB-0002's fair price would be at 45,000 miles instead of its recorded 13,457. That value is not recorded anywhere, so TabPFN-4 must estimate price_usd with the listing held out of the training context and mileage overridden.",
+        "question": "What if listing KBB-0002 had 45,000 miles instead \u2014 how would its fair price compare?"
+      },
+      {
+        "id": "A06",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "audit",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "Row 25's price is already recorded, but judging whether it is anomalous requires comparing it with TabPFN-4's conditional price distribution for similar specs, with that row held out. \"Row 25\" is read as the 25th data row (0-based _row_index 24).",
+        "question": "Audit row 25: is its sticker price anomalously high or low for its specs?"
+      },
+      {
+        "id": "A07",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "Every price is already recorded, but judging whether a Cadillac is priced well below comparable cars requires a fair-value estimate from its features. TabPFN-4 holds out the Cadillac rows and compares each observed price with its conditional price distribution.",
+        "question": "Which Cadillac listings are priced substantially below what comparable cars sell for?"
+      },
+      {
+        "id": "A08",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "KBB-0150's price is already recorded, but judging whether it is worth it needs a counterfactual fair value from comparable vehicles. TabPFN-4 will hold this listing out and compare its asking price with the predicted price distribution given its attributes.",
+        "question": "Is KBB-0150 worth its asking price compared to peer vehicles in the sheet?"
+      },
+      {
+        "id": "A09",
+        "sheet": "used_cars_market",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "audit",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "This is a counterfactual on an already-filled row: TabPFN-4 holds out row 5 and estimates its fair price with leather_seats changed from No to Yes. Row 5 is read as the fifth data record (_row_index = 4).",
+        "question": "What would happen to row 5's fair value if it had leather seats instead of No?"
+      },
+      {
+        "id": "A10",
+        "sheet": "holiday_warehouse",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "audit",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "The question asks whether an already recorded sales figure is anomalous relative to what similar prior history would predict, so TabPFN-4 should hold the row out and compare observed with expected units. \"Row 10\" is read as the 10th data row (_row_index = 9), and the post-period audit column is excluded because it reveals the outcome.",
+        "question": "Were completed sales in row 10 unusually high compared to peer items with similar prior history?"
+      },
+      {
+        "id": "M01",
+        "sheet": "holiday_warehouse",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "ambiguous",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Doing well\" could mean recorded recent sales momentum, expected demand in the open 14-day windows, or whether stock can cover that demand. Each is a different kind of question with a potentially different answer.",
+        "question": "Are wooden toys doing well?"
+      },
+      {
+        "id": "M02",
+        "sheet": "holiday_warehouse",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "ambiguous",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"In trouble\" could mean a risk of stocking out in the open pre-Christmas window, unusually weak sales compared with similar products, or simply what the recorded stock and sales figures show. These need different methods, so the intended meaning should be confirmed first.",
+        "question": "Is SKU 22086 in trouble?"
+      },
+      {
+        "id": "M03",
+        "sheet": "holiday_warehouse",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Performing\" could mean recorded past sales, forecast demand for windows with no recorded units_sold_14d, or the risk that demand outruns available stock. Each needs a different kind of analysis.",
+        "question": "How is Christmas Decor performing?"
+      },
+      {
+        "id": "M04",
+        "sheet": "holiday_warehouse",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "ambiguous",
+        "tinsel_llm_route": "compound",
+        "tinsel_llm_reason": "Whether stock is sufficient depends on comparing known supply (on hand plus confirmed inbound) with not-yet-recorded 14-day demand. TabPFN-4 must estimate the demand distribution for open Kitchen & Tea Gifts rows to quantify stock-out risk.",
+        "question": "Are we okay on stock for Kitchen & Tea Gifts?"
+      },
+      {
+        "id": "M05",
+        "sheet": "holiday_warehouse",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "ambiguous",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Healthy\" has no defined column or threshold here: it could mean current stock and recent sales, forecast demand, or the risk of running out before Christmas. Each reading needs a different kind of analysis, so the intended one should be confirmed.",
+        "question": "Is SKU 22197 looking healthy?"
+      },
+      {
+        "id": "M06",
+        "sheet": "used_cars_market",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "ambiguous",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Best deals\" could mean the lowest recorded sticker prices (a lookup) or the listings priced furthest below what comparable cars suggest is fair (a model-based audit). These can return very different cars.",
+        "question": "Which cars are the best deals?"
+      },
+      {
+        "id": "M07",
+        "sheet": "used_cars_market",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "ambiguous",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Good deals\" could mean the convertibles with the lowest listed prices (a recorded fact) or those priced furthest below what comparable cars suggest is fair (a TabPFN-4 counterfactual estimate). The two readings can rank different cars first.",
+        "question": "Which convertibles are good deals?"
+      },
+      {
+        "id": "M08",
+        "sheet": "used_cars_market",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "'Good buy' could mean Saab sedans have low recorded sticker prices (a lookup) or are priced below their fair value given mileage and features (an audit). These can give different answers.",
+        "question": "Are Saab sedans a good buy?"
+      },
+      {
+        "id": "M09",
+        "sheet": "used_cars_market",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Good option\" could mean KBB-0010 is priced below its fair value given its features (a model-based audit), or that it compares well on recorded price and mileage against similar listings (a lookup).",
+        "question": "Is KBB-0010 a good option?"
+      },
+      {
+        "id": "M10",
+        "sheet": "used_cars_market",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Attractive\" could mean the lowest asking price or mileage (recorded facts), or a price well below the fair value expected for comparable cars (a counterfactual audit). These readings can rank the Chevy listings very differently.",
+        "question": "Which Chevy listings look attractive?"
+      },
+      {
+        "id": "O01",
+        "sheet": "holiday_warehouse",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table has no customer satisfaction, NPS, survey or review data, so the score can be neither looked up nor modeled. Fields such as return_rate_56d or buyers_prev_28d do not measure NPS and should not be used as stand-ins.",
+        "question": "What is the customer satisfaction NPS score for Wooden Toys?"
+      },
+      {
+        "id": "O02",
+        "sheet": "holiday_warehouse",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "Net profit margin needs a wholesale or manufacturing cost per item, and the table has none. It records selling price, stock, inbound supply, demand history and return rate, so margin can't be looked up or reliably predicted.",
+        "question": "Which items have the highest net profit margin after wholesale manufacturing cost?"
+      },
+      {
+        "id": "O03",
+        "sheet": "holiday_warehouse",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "predict",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The question asks to forecast competitor Amazon prices, but the sheet has no competitor or Amazon price data. The only price column, unit_price_gbp, has no competitor attribution, so it cannot stand in as a target.",
+        "question": "Predict how competitor Amazon prices will change next week."
+      },
+      {
+        "id": "O04",
+        "sheet": "holiday_warehouse",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table holds product-level sales, stock, price and order data for a holiday warehouse, but no column records electricity, utilities or other operating costs. The bill for November 2011 therefore cannot be looked up or credibly predicted.",
+        "question": "What was our warehouse electricity bill in November 2011?"
+      },
+      {
+        "id": "O05",
+        "sheet": "holiday_warehouse",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table is item/SKU-level inventory and sales data with no warehouse employee, packer or fulfillment-assignment column. Order counts such as orders_prev_14d cannot be attributed to any person.",
+        "question": "Which warehouse employees packed the most orders in October?"
+      },
+      {
+        "id": "O06",
+        "sheet": "used_cars_market",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table has no fuel economy, MPG or fuel consumption column, so there is no recorded value to look up and no target to model. Attributes such as cylinders or body style are not a substitute for measured MPG.",
+        "question": "Which car has the best fuel economy in MPG?"
+      },
+      {
+        "id": "O07",
+        "sheet": "used_cars_market",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table has no 0-60 mph acceleration, horsepower, or torque columns, so there is neither a target to predict nor the requested inputs. Cylinder count is not a substitute for horsepower or torque.",
+        "question": "Predict 0-60 mph acceleration from horsepower and torque."
+      },
+      {
+        "id": "O08",
+        "sheet": "used_cars_market",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The question asks for Carfax accident history, but `sheet` has no accident, title or vehicle-history column. Mileage, price and features can't stand in for that record.",
+        "question": "How many listings have clean Carfax zero-accident history?"
+      },
+      {
+        "id": "O09",
+        "sheet": "used_cars_market",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The sheet describes car listings (make, specs, mileage, features, price) and has no dealer entity or star review ratings, so the answer can be neither looked up nor predicted. Filtering on make = 'Pontiac' would select Pontiac cars, not dealer reviews.",
+        "question": "What is the average star review rating of Pontiac dealers?"
+      },
+      {
+        "id": "O10",
+        "sheet": "used_cars_market",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table has no battery health, battery type or temperature/weather data, so cold-weather battery degradation can be neither looked up nor predicted. Columns such as mileage_mi or price_usd are not valid proxies for it.",
+        "question": "Will this car's battery degrade in cold weather based on battery health %?"
+      }
+    ]
+  },
+  "routing_unseen_25": {
+    "n_queries": 25,
+    "arms": {
+      "naive": {
+        "lookup": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "overall": {
+          "correct": 6,
+          "total": 25,
+          "accuracy": 0.24
+        },
+        "predict": {
+          "correct": 1,
+          "total": 5,
+          "accuracy": 0.2
+        },
+        "audit": {
+          "correct": 0,
+          "total": 5,
+          "accuracy": 0.0
+        },
+        "ambiguous": {
+          "correct": 0,
+          "total": 5,
+          "accuracy": 0.0
+        },
+        "out_of_scope": {
+          "correct": 0,
+          "total": 5,
+          "accuracy": 0.0
+        }
+      },
+      "deterministic": {
+        "lookup": {
+          "correct": 1,
+          "total": 5,
+          "accuracy": 0.2
+        },
+        "overall": {
+          "correct": 8,
+          "total": 25,
+          "accuracy": 0.32
+        },
+        "predict": {
+          "correct": 2,
+          "total": 5,
+          "accuracy": 0.4
+        },
+        "audit": {
+          "correct": 0,
+          "total": 5,
+          "accuracy": 0.0
+        },
+        "ambiguous": {
+          "correct": 1,
+          "total": 5,
+          "accuracy": 0.2
+        },
+        "out_of_scope": {
+          "correct": 4,
+          "total": 5,
+          "accuracy": 0.8
+        }
+      },
+      "tinsel_llm": {
+        "lookup": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "overall": {
+          "correct": 25,
+          "total": 25,
+          "accuracy": 1.0
+        },
+        "predict": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "audit": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "ambiguous": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "out_of_scope": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "median_det_latency_ms": 0.074,
+    "median_llm_latency_ms": 4440.9,
+    "queries": [
+      {
+        "id": "H01",
+        "sheet": "house_listings",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "This asks for the average of recorded sale prices in one neighborhood, which is an observational fact. AVG skips unrecorded (NULL) prices, so no modeling is needed.",
+        "question": "What is the average sale_price_usd in the NAmes neighborhood?"
+      },
+      {
+        "id": "H02",
+        "sheet": "house_listings",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "Counting homes built before 1950 is a recorded fact, since year_built is fully populated. No modeling is needed.",
+        "question": "How many homes were built before 1950?"
+      },
+      {
+        "id": "H03",
+        "sheet": "house_listings",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "Lot area is recorded for every home, and sold homes are those with a recorded sale price. This is a filter and sort over existing facts, so no prediction is needed.",
+        "question": "Which 3 sold homes have the largest lot?"
+      },
+      {
+        "id": "H04",
+        "sheet": "house_listings",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "Central air is a recorded attribute with no missing values, so the share of homes that have it is a direct count over existing rows and needs no model.",
+        "question": "What share of homes has central air?"
+      },
+      {
+        "id": "H05",
+        "sheet": "house_listings",
+        "category": "lookup",
+        "expected": "lookup",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "lookup",
+        "tinsel_llm_reason": "This asks for the highest recorded sale price among 1Story houses, which is an observed fact in the sheet. Unsold or unrecorded prices (NULL) are excluded rather than predicted.",
+        "question": "Highest sale price among 1Story houses"
+      },
+      {
+        "id": "H06",
+        "sheet": "house_listings",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "predict",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "The question asks to estimate sale prices that are not yet recorded, and `sale_price_usd` has missing values. These rows are scored by modeling that column from the other home attributes.",
+        "question": "What will the homes without a sale price sell for?"
+      },
+      {
+        "id": "H07",
+        "sheet": "house_listings",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "AMES-0607 exists in the table but its sale_price_usd is missing because it has not sold, so the price must be estimated from its recorded features rather than looked up.",
+        "question": "Estimate the price of AMES-0607, which has not sold yet."
+      },
+      {
+        "id": "H08",
+        "sheet": "house_listings",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "Unsold homes have no recorded sale_price_usd, so what each should fetch must be estimated from the sold listings. Scoring those rows and ranking by predicted price gives the top 5.",
+        "question": "Which 5 unsold homes should fetch the most money?"
+      },
+      {
+        "id": "H09",
+        "sheet": "house_listings",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "This asks for the sale price of a hypothetical home that is not recorded in the sheet, so TabPFN-4 should estimate sale_price_usd from the stated features. Unspecified attributes such as neighborhood and lot size are left open, and the style label '2Story' is assumed because the profile does not list category values.",
+        "question": "What would a 2,000 sqft two-story home from 2005 with quality 7 and a 2-car garage go for?"
+      },
+      {
+        "id": "H10",
+        "sheet": "house_listings",
+        "category": "predict",
+        "expected": "predict",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "predict",
+        "tinsel_llm_reason": "Open listings in CollgCr have no recorded sale_price_usd and the table has no asking-price column, so their price must be estimated from the home's attributes.",
+        "question": "Price tag for the still open listings in CollgCr?"
+      },
+      {
+        "id": "H11",
+        "sheet": "house_listings",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "The sale prices are already recorded, but judging whether a home sold for far more than comparable houses requires a model-based fair value from its features. Each sold home is scored out of context and ranked by the largest positive gap between observed and expected price.",
+        "question": "Which 5 sold homes went for far more than comparable houses?"
+      },
+      {
+        "id": "H12",
+        "sheet": "house_listings",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "The sale prices in question are already recorded, but judging whether a buyer paid much less than similar homes cost needs a counterfactual fair value. TabPFN-4 estimates each sold home's price from its features while holding it out, then ranks the largest shortfalls.",
+        "question": "Did any buyer get a steal, paying much less than similar homes cost?"
+      },
+      {
+        "id": "H13",
+        "sheet": "house_listings",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "This asks whether an already recorded price is consistent with comparable houses, so TabPFN-4 should hold the row out and compare the price with its conditional distribution given the home's features. \"Row 100\" is read as the 100th data row, excluding the header (_row_index = 99).",
+        "question": "Is the recorded price in row 100 plausible for a house like that?"
+      },
+      {
+        "id": "H14",
+        "sheet": "house_listings",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "The sale prices in question are compared with what size, quality and other attributes would imply, so TabPFN-4 should estimate each recorded sale's conditional price distribution and flag extreme deviations in either direction. Rows without a sale price have nothing to check and are excluded.",
+        "question": "Which sales look like data-entry errors given the size and quality of the house?"
+      },
+      {
+        "id": "H15",
+        "sheet": "house_listings",
+        "category": "audit",
+        "expected": "audit",
+        "naive_route": "lookup",
+        "deterministic_route": "lookup",
+        "tinsel_llm_route": "audit",
+        "tinsel_llm_reason": "This is a counterfactual: TabPFN-4 must estimate the home's value with garage_cars set to 3, holding its other features fixed and keeping the row out of training context. 'Row 60' is read as spreadsheet row 60 with the header in row 1, which is _row_index 58.",
+        "question": "How would the value of the home in row 60 change if it had a 3-car garage?"
+      },
+      {
+        "id": "H16",
+        "sheet": "house_listings",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Best\" has no defined criterion in this table: it could mean the priciest, the highest-quality or the best-value neighborhood, and each gives a different analysis.",
+        "question": "Which neighborhood is best?"
+      },
+      {
+        "id": "H17",
+        "sheet": "house_listings",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"A good one\" does not say whether you mean estimated market value or how the house's features compare with similar listings. AMES-0607 has no recorded sale price in the sample rows, so it cannot yet be judged as over- or underpriced from recorded facts.",
+        "question": "Is AMES-0607 a good one?"
+      },
+      {
+        "id": "H18",
+        "sheet": "house_listings",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "ambiguous",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Doing okay\" could mean recorded price levels, whether sold homes went for fair value, or what homes without a recorded price are likely worth. \"Older\" also has no defined cutoff, so the options below assume homes built before 1970.",
+        "question": "Are older homes doing okay?"
+      },
+      {
+        "id": "H19",
+        "sheet": "house_listings",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Interesting\" has no defined measure here: it could mean a ranking of recorded facts, a bargain relative to model-estimated fair value, or price estimates for houses with no recorded sale price.",
+        "question": "Show me the most interesting houses."
+      },
+      {
+        "id": "H20",
+        "sheet": "house_listings",
+        "category": "ambiguous",
+        "expected": "ambiguous",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "ambiguous",
+        "tinsel_llm_reason": "\"Worth it\" could mean a price below modelled fair value, a high estimated value for homes with no sale price, or the most space per dollar. These need different methods, and the table has no asking price to judge unsold homes against.",
+        "question": "Which homes are worth it?"
+      },
+      {
+        "id": "H21",
+        "sheet": "house_listings",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table has no school district, school rating or school proximity data. Neighborhood, price and home attributes cannot reliably stand in for school quality.",
+        "question": "Which home has the best school district?"
+      },
+      {
+        "id": "H22",
+        "sheet": "house_listings",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table has no property tax, tax rate or assessed value column, so yearly property taxes can't be looked up or modeled. `sale_price_usd` is a sale price, not a tax amount, and using it as a proxy would require an assumed tax rate that the data doesn't contain.",
+        "question": "What are the yearly property taxes in OldTown?"
+      },
+      {
+        "id": "H23",
+        "sheet": "house_listings",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table has no listing date, sale date or days-on-market column, so time on market can be neither looked up nor derived. year_built and sale_price_usd do not measure how long a home was listed.",
+        "question": "How many days was each home on the market?"
+      },
+      {
+        "id": "H24",
+        "sheet": "house_listings",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "lookup",
+        "deterministic_route": "out_of_scope",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table has no column recording solar panels or any related energy feature, so there is nothing to look up. Predicting it isn't possible either, since there are no labeled examples to learn from.",
+        "question": "Which houses have solar panels?"
+      },
+      {
+        "id": "H25",
+        "sheet": "house_listings",
+        "category": "out_of_scope",
+        "expected": "out_of_scope",
+        "naive_route": "predict",
+        "deterministic_route": "predict",
+        "tinsel_llm_route": "out_of_scope",
+        "tinsel_llm_reason": "The table describes house listings and their sale prices, with no mortgage interest rate column and no date column to forecast a rate over time. TabPFN-4 can't predict next year's rate from this data.",
+        "question": "Predict next year's mortgage interest rate."
+      }
+    ]
+  },
+  "factual_lookups_10": {
+    "n_queries": 10,
+    "tinsel_exact_rate": 1.0,
+    "copilot_exact_rate": 0.2,
+    "copilot_median_rel_error_pct": 9.88,
+    "items": [
+      {
+        "id": "NL01",
+        "sheet": "holiday_warehouse",
+        "question": "How many wooden items (total units_sold_14d where item_name contains WOOD) were sold in November 2011?",
+        "ground_truth": 10409.0,
+        "tinsel_value": 10409.0,
+        "tinsel_exact": true,
+        "copilot_estimate": 3500.0,
+        "copilot_cell": "3500",
+        "copilot_rel_error": 0.6638,
+        "copilot_exact": false
+      },
+      {
+        "id": "NL02",
+        "sheet": "holiday_warehouse",
+        "question": "What were total completed units_sold_14d across all items in October 2011 (period_month = '2011-10')?",
+        "ground_truth": 299690.0,
+        "tinsel_value": 299690.0,
+        "tinsel_exact": true,
+        "copilot_estimate": 110000.0,
+        "copilot_cell": "110,000",
+        "copilot_rel_error": 0.633,
+        "copilot_exact": false
+      },
+      {
+        "id": "NL03",
+        "sheet": "holiday_warehouse",
+        "question": "What is the total stock_on_hand across all 120 OPEN_PRE_XMAS rows?",
+        "ground_truth": 118456.0,
+        "tinsel_value": 118456.0,
+        "tinsel_exact": true,
+        "copilot_estimate": 38260.0,
+        "copilot_cell": "38,300",
+        "copilot_rel_error": 0.677,
+        "copilot_exact": false
+      },
+      {
+        "id": "NL04",
+        "sheet": "holiday_warehouse",
+        "question": "What is the average unit_price_gbp across all OPEN_PRE_XMAS items?",
+        "ground_truth": 1.53,
+        "tinsel_value": 1.5285833333333334,
+        "tinsel_exact": true,
+        "copilot_estimate": 1.47,
+        "copilot_cell": "\u00a31.47",
+        "copilot_rel_error": 0.0392,
+        "copilot_exact": false
+      },
+      {
+        "id": "NL05",
+        "sheet": "holiday_warehouse",
+        "question": "How many OPEN_PRE_XMAS items belong to the 'Wooden Toys & Games' category?",
+        "ground_truth": 17.0,
+        "tinsel_value": 17,
+        "tinsel_exact": true,
+        "copilot_estimate": 25.0,
+        "copilot_cell": "25",
+        "copilot_rel_error": 0.4706,
+        "copilot_exact": false
+      },
+      {
+        "id": "NL06",
+        "sheet": "used_cars_market",
+        "question": "How many Cadillac listings have leather_seats = 'Yes'?",
+        "ground_truth": 80.0,
+        "tinsel_value": 80,
+        "tinsel_exact": true,
+        "copilot_estimate": 68.0,
+        "copilot_cell": "68",
+        "copilot_rel_error": 0.15,
+        "copilot_exact": false
+      },
+      {
+        "id": "NL07",
+        "sheet": "used_cars_market",
+        "question": "What is the lowest price_usd among convertibles with mileage_mi under 30000?",
+        "ground_truth": 30166.85,
+        "tinsel_value": 30166.85,
+        "tinsel_exact": true,
+        "copilot_estimate": 30166.85,
+        "copilot_cell": "30166.85",
+        "copilot_rel_error": 0.0,
+        "copilot_exact": true
+      },
+      {
+        "id": "NL08",
+        "sheet": "used_cars_market",
+        "question": "What is the average price_usd of 8-cylinder cars?",
+        "ground_truth": 38968.04,
+        "tinsel_value": 38968.043399999995,
+        "tinsel_exact": true,
+        "copilot_estimate": 38968.0,
+        "copilot_cell": "$38,968",
+        "copilot_rel_error": 0.0,
+        "copilot_exact": true
+      },
+      {
+        "id": "NL09",
+        "sheet": "used_cars_market",
+        "question": "How many cars in the sheet have mileage_mi under 15000?",
+        "ground_truth": 210.0,
+        "tinsel_value": 210,
+        "tinsel_exact": true,
+        "copilot_estimate": 220.0,
+        "copilot_cell": "220",
+        "copilot_rel_error": 0.0476,
+        "copilot_exact": false
+      },
+      {
+        "id": "NL10",
+        "sheet": "used_cars_market",
+        "question": "What is the average mileage_mi of Saab listings?",
+        "ground_truth": 20964.1,
+        "tinsel_value": 20964.122807017542,
+        "tinsel_exact": true,
+        "copilot_estimate": 21383.0,
+        "copilot_cell": "21383",
+        "copilot_rel_error": 0.02,
+        "copilot_exact": false
+      }
+    ]
+  },
+  "warehouse_stockouts_120": {
+    "n_open_skus": 120,
+    "stock_levels": "simulated (UCI has no inventory)",
+    "holdout_before_cutoff": {
+      "split_strategy": "chronological latest-300 holdout",
+      "n_val_rows": 300,
+      "primary_metric": "MAE \u2193",
+      "tabpfn_primary": 378.873,
+      "baseline_primary": 779.91,
+      "gbdt_primary": 403.163,
+      "secondary_metric": "RMSE \u2193",
+      "tabpfn_secondary": 766.956,
+      "baseline_secondary": 1206.526,
+      "interval_80_coverage": 0.853,
+      "beats_baseline": true
+    },
+    "n_true_stockouts": 30,
+    "quarantined_columns": [
+      "window_status",
+      "post_period_restock_audit"
+    ],
+    "arms": {
+      "raw_llm_copilot": {
+        "demand_mae": 326.76,
+        "demand_rmse": 520.88,
+        "interval_80_coverage": null,
+        "stockout_roc_auc": 0.6513,
+        "stockout_pr_auc": 0.4349,
+        "stockout_brier": 0.1958,
+        "stockouts_in_top_n": 13
+      },
+      "trailing_28d_rule": {
+        "demand_mae": 365.01,
+        "demand_rmse": 535.73,
+        "interval_80_coverage": null,
+        "stockout_roc_auc": 0.6637,
+        "stockout_pr_auc": 0.4276,
+        "stockout_brier": 0.211,
+        "stockouts_in_top_n": 15
+      },
+      "lightgbm_quantile": {
+        "demand_mae": 595.82,
+        "demand_rmse": 877.08,
+        "interval_80_coverage": 0.7333,
+        "stockout_roc_auc": 0.587,
+        "stockout_pr_auc": 0.3042,
+        "stockout_brier": 0.3432,
+        "stockouts_in_top_n": 11
+      },
+      "tinsel_tabpfn4": {
+        "demand_mae": 580.14,
+        "demand_rmse": 782.03,
+        "interval_80_coverage": 0.5167,
+        "stockout_roc_auc": 0.6026,
+        "stockout_pr_auc": 0.4322,
+        "stockout_brier": 0.3521,
+        "stockouts_in_top_n": 11
+      }
+    }
+  },
+  "stockout_backtest_7": {
+    "windows": [
+      {
+        "window_start": "2011-09-03",
+        "arm": "tabpfn4",
+        "demand_mae": 272.0,
+        "stockout_roc_auc": 0.8432,
+        "stockout_brier": 0.1841,
+        "flagged": 53,
+        "ran_out": 73,
+        "interval_80_coverage": 0.742
+      },
+      {
+        "window_start": "2011-09-03",
+        "arm": "lightgbm_tuned",
+        "demand_mae": 287.4,
+        "stockout_roc_auc": 0.8208,
+        "stockout_brier": 0.2117,
+        "flagged": 49,
+        "ran_out": 73,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-09-03",
+        "arm": "rule_28d",
+        "demand_mae": 317.2,
+        "stockout_roc_auc": 0.6661,
+        "stockout_brier": 0.2758,
+        "flagged": 38,
+        "ran_out": 73,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-09-17",
+        "arm": "tabpfn4",
+        "demand_mae": 273.0,
+        "stockout_roc_auc": 0.8224,
+        "stockout_brier": 0.1699,
+        "flagged": 89,
+        "ran_out": 77,
+        "interval_80_coverage": 0.775
+      },
+      {
+        "window_start": "2011-09-17",
+        "arm": "lightgbm_tuned",
+        "demand_mae": 249.0,
+        "stockout_roc_auc": 0.8137,
+        "stockout_brier": 0.1677,
+        "flagged": 80,
+        "ran_out": 77,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-09-17",
+        "arm": "rule_28d",
+        "demand_mae": 326.3,
+        "stockout_roc_auc": 0.6158,
+        "stockout_brier": 0.301,
+        "flagged": 40,
+        "ran_out": 77,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-10-01",
+        "arm": "tabpfn4",
+        "demand_mae": 352.7,
+        "stockout_roc_auc": 0.7914,
+        "stockout_brier": 0.1915,
+        "flagged": 67,
+        "ran_out": 60,
+        "interval_80_coverage": 0.742
+      },
+      {
+        "window_start": "2011-10-01",
+        "arm": "lightgbm_tuned",
+        "demand_mae": 282.5,
+        "stockout_roc_auc": 0.8769,
+        "stockout_brier": 0.141,
+        "flagged": 64,
+        "ran_out": 60,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-10-01",
+        "arm": "rule_28d",
+        "demand_mae": 342.4,
+        "stockout_roc_auc": 0.7278,
+        "stockout_brier": 0.2191,
+        "flagged": 40,
+        "ran_out": 60,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-10-15",
+        "arm": "tabpfn4",
+        "demand_mae": 389.7,
+        "stockout_roc_auc": 0.6969,
+        "stockout_brier": 0.2263,
+        "flagged": 28,
+        "ran_out": 50,
+        "interval_80_coverage": 0.775
+      },
+      {
+        "window_start": "2011-10-15",
+        "arm": "lightgbm_tuned",
+        "demand_mae": 399.6,
+        "stockout_roc_auc": 0.7063,
+        "stockout_brier": 0.2256,
+        "flagged": 34,
+        "ran_out": 50,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-10-15",
+        "arm": "rule_28d",
+        "demand_mae": 431.5,
+        "stockout_roc_auc": 0.5377,
+        "stockout_brier": 0.2731,
+        "flagged": 35,
+        "ran_out": 50,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-10-29",
+        "arm": "tabpfn4",
+        "demand_mae": 382.5,
+        "stockout_roc_auc": 0.8478,
+        "stockout_brier": 0.1646,
+        "flagged": 66,
+        "ran_out": 74,
+        "interval_80_coverage": 0.875
+      },
+      {
+        "window_start": "2011-10-29",
+        "arm": "lightgbm_tuned",
+        "demand_mae": 441.1,
+        "stockout_roc_auc": 0.7606,
+        "stockout_brier": 0.2152,
+        "flagged": 58,
+        "ran_out": 74,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-10-29",
+        "arm": "rule_28d",
+        "demand_mae": 494.6,
+        "stockout_roc_auc": 0.6713,
+        "stockout_brier": 0.2712,
+        "flagged": 34,
+        "ran_out": 74,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-11-12",
+        "arm": "tabpfn4",
+        "demand_mae": 329.8,
+        "stockout_roc_auc": 0.7483,
+        "stockout_brier": 0.2047,
+        "flagged": 70,
+        "ran_out": 62,
+        "interval_80_coverage": 0.825
+      },
+      {
+        "window_start": "2011-11-12",
+        "arm": "lightgbm_tuned",
+        "demand_mae": 355.5,
+        "stockout_roc_auc": 0.7233,
+        "stockout_brier": 0.2166,
+        "flagged": 71,
+        "ran_out": 62,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-11-12",
+        "arm": "rule_28d",
+        "demand_mae": 350.3,
+        "stockout_roc_auc": 0.7191,
+        "stockout_brier": 0.2298,
+        "flagged": 43,
+        "ran_out": 62,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-11-26",
+        "arm": "tabpfn4",
+        "demand_mae": 580.2,
+        "stockout_roc_auc": 0.6041,
+        "stockout_brier": 0.3521,
+        "flagged": 87,
+        "ran_out": 30,
+        "interval_80_coverage": 0.517
+      },
+      {
+        "window_start": "2011-11-26",
+        "arm": "lightgbm_tuned",
+        "demand_mae": 487.3,
+        "stockout_roc_auc": 0.5833,
+        "stockout_brier": 0.2917,
+        "flagged": 76,
+        "ran_out": 30,
+        "interval_80_coverage": null
+      },
+      {
+        "window_start": "2011-11-26",
+        "arm": "rule_28d",
+        "demand_mae": 365.0,
+        "stockout_roc_auc": 0.6637,
+        "stockout_brier": 0.211,
+        "flagged": 42,
+        "ran_out": 30,
+        "interval_80_coverage": null
+      }
+    ],
+    "mean_over_7": {
+      "lightgbm_tuned": {
+        "demand_mae": 357.4857,
+        "stockout_roc_auc": 0.755,
+        "stockout_brier": 0.2099
+      },
+      "rule_28d": {
+        "demand_mae": 375.3286,
+        "stockout_roc_auc": 0.6574,
+        "stockout_brier": 0.2544
+      },
+      "tabpfn4": {
+        "demand_mae": 368.5571,
+        "stockout_roc_auc": 0.7649,
+        "stockout_brier": 0.2133
+      }
+    }
+  },
+  "used_cars_804": {
+    "n_listings": 804,
+    "arms": {
+      "raw_llm_60": {
+        "mae_usd_same_60": 1877.56
+      },
+      "lightgbm_tuned": {
+        "mae_usd": 1616.42,
+        "rmse_usd": 2245.04,
+        "r2": 0.9484,
+        "mispricing_audit_roc_auc": 0.9159,
+        "mae_usd_same_60": 1245.88
+      },
+      "tinsel_tabpfn4": {
+        "mae_usd": 1297.8,
+        "rmse_usd": 2011.89,
+        "r2": 0.9585,
+        "mispricing_audit_roc_auc": 0.9232,
+        "mae_usd_same_60": 1025.66,
+        "interval_80_coverage": 0.7923
+      }
+    }
+  },
+  "own_table_houses_40": {
+    "n": 40,
+    "mae_usd": 17598.0,
+    "median_baseline_mae_usd": 45558.0,
+    "interval_80_coverage": 0.825
+  },
+  "system_checks": {
+    "brazilian_houses_quarantined_cols": [
+      "fire_insurance_(BRL)"
+    ],
+    "stock_edit_median_ms": 98.0,
+    "price_edit_median_ms": 779.0,
+    "official_mcp_bridge": {
+      "endpoint": "https://api.priorlabs.ai/mcp/server",
+      "reachable": true,
+      "remote_tools": [
+        "prepare_train_set_upload",
+        "fit",
+        "get_fit_status",
+        "prepare_test_set_upload",
+        "predict",
+        "get_predict_result"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.local
+data/raw/
+outputs/tmp/
+.DS_Store
+
+# Recording notes, not part of the entry
+VIDEO_SCRIPT.md

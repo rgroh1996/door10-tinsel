@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      margin: 0;
+      padding: 11px 12px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 12px;
+    }
+    .hdr {
+      background: linear-gradient(90deg, #0c0c5a, #312e81);
+      color: #fff;
+      padding: 10px 11px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .hdr-logo {
+      display: inline-block;
+      background: #fff;
+      color: #101075;
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 4px;
+    }
+    .hdr-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      flex: 1;
+      background: #101075;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-weight: 600;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1e1b9e; }
+    .btn-sec {
+      background: #eef2ff;
+      color: #1e1b4b;
+      border: 1px solid #c7d2fe;
+    }
+    .btn-sec.active {
+      background: #6d28d9;
+      color: #fff;
+      border-color: #5b21b6;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 9px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+    }
+    .card-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 5px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .b-lookup { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .b-pred   { background: #f5f3ff; color: #6d28d9; border: 1px solid #c4b5fd; }
+    .b-risk   { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .b-safe   { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+    .b-amb    { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+    .warn-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-size: 11px;
+      margin-bottom: 9px;
+    }
+    .sql-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 10.5px;
+      padding: 8px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .preset-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      cursor: pointer;
+      color: #1e293b;
+    }
+    .preset-btn:hover {
+      background: #f5f3ff;
+      border-color: #7c3aed;
+    }
+    .clarify-chip {
+      display: inline-block;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 5px;
+      padding: 4px 8px;
+      margin: 3px 4px 0 0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .clarify-chip:hover { background: #fef3c7; }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .kv {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 5px 6px;
+    }
+    .kv-l { font-size: 9.5px; color: #64748b; }
+    .kv-v { font-family: monospace; font-weight: 700; font-size: 11px; margin-top: 1px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="hdr-logo">=TINSEL()</div>
+    <div style="font-weight:700;font-size:12.5px;">How this cell got its answer</div>
+  </div>
+
+  <div class="toolbar">
+    <button id="btnInspect" class="btn">🔍 Inspect cell</button>
+    <button id="btnAuto" class="btn btn-sec active" title="Auto-refresh inspector every 3s">⟳ Live</button>
+  </div>
+
+  <div id="inspectorOut">
+    <div class="card">
+      <div class="card-title">Ready</div>
+      <div style="color:#475569;line-height:1.45;">
+        Type <code>=TINSEL("...")</code> in a cell, or use a button below.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Insert in the selected row</div>
+    <div id="presetsContainer"></div>
+  </div>
+
+  <script>
+    let backendUrl = "";
+    let autoFollow = true;
+    let busy = false;
+    let lastTab = null;
+    let lastHtml = "";
+
+    const esc = (v) =>
+      v === null || v === undefined
+        ? ""
+        : String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const fmt = (v) => (v === null || v === undefined ? "–" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }));
+
+    // [label, function, question, scope]
+    const PRESETS = {
+      warehouse: [
+        ["🔵 Fact: wooden items sold in November", "TINSEL", "How many wooden items were sold from 12 to 25 November 2011?", "sheet"],
+        ["⚔ Same question, language model only", "COPILOT_RAW", "How many wooden items were sold from 12 to 25 November 2011?", "sheet"],
+        ["🟣 Risk: does this item run out?", "TINSEL", "Chance this item runs out before Dec 24", "row"],
+        ["🟣 Same for 25 rows at once", "TINSEL", "Chance this item runs out before Dec 24", "block"],
+        ["🟣 Top 5 most likely to run out", "TINSEL", "Which 5 items are most likely to run out before Dec 24?", "sheet"],
+        ["🟠 Ambiguous: are wooden toys doing well?", "TINSEL", "Are wooden toys doing well?", "sheet"],
+        ["🔴 Not in the data: NPS score", "TINSEL", "What is the customer satisfaction NPS score?", "sheet"],
+      ],
+      cars: [
+        ["🔵 Fact: cheapest convertible < 30k miles", "TINSEL", "Cheapest convertible under 30,000 miles", "sheet"],
+        ["🟣 Is this car overpriced?", "TINSEL", "Is this car overpriced compared to peers?", "row"],
+        ["🟣 Same for 25 rows at once", "TINSEL", "Is this car overpriced compared to peers?", "block"],
+        ["🟠 Ambiguous: best deals?", "TINSEL", "Which cars are the best deals?", "sheet"],
+        ["🔴 Not in the data: fuel economy", "TINSEL", "Which car has the best fuel economy in MPG?", "sheet"],
+      ],
+      houses: [
+        ["🔵 Fact: average price in NAmes", "TINSEL", "What is the average sale_price_usd in the NAmes neighborhood?", "sheet"],
+        ["🟣 Predict this home's price", "TINSEL", "What will this home sell for?", "row"],
+        ["🟣 Same for 25 rows at once", "TINSEL", "What will this home sell for?", "block"],
+        ["🟣 Predict: central air?", "TINSEL", "Is the recorded central_air value plausible for this home?", "row"],
+      ],
+      own: [["🔵 How many rows are in this sheet?", "TINSEL", "How many rows are in this sheet?", "sheet"]],
+    };
+
+    function presetKey(ctx) {
+      const h = (ctx.headers || []).map((x) => String(x).toLowerCase());
+      if (h.includes("stock_on_hand")) return "warehouse";
+      if (h.includes("listing_id") && h.includes("mileage_mi")) return "cars";
+      if (h.includes("house_id")) return "houses";
+      return "own";
+    }
+
+    function insert(fn, question, scope) {
+      google.script.run
+        .withSuccessHandler(() => setTimeout(refreshInspector, 1500))
+        .withFailureHandler((e) => showMessage("Could not write the formula: " + e.message))
+        .insertFormula(fn, question, scope);
+    }
+
+    function renderQuickPresets(ctx) {
+      const box = document.getElementById("presetsContainer");
+      const items = PRESETS[presetKey(ctx)];
+      box.innerHTML = items.map((it, i) => `<button class="preset-btn" data-idx="${i}">${esc(it[0])}</button>`).join("");
+      box.querySelectorAll(".preset-btn").forEach((b) =>
+        b.addEventListener("click", () => insert(...items[Number(b.dataset.idx)].slice(1)))
+      );
+    }
+
+    function showMessage(text) {
+      setHtml(`<div class="card"><div class="card-title">Tinsel</div><div style="color:#475569;line-height:1.45;">${esc(text)}</div></div>`);
+    }
+
+    // Redraw only on change, so the panel does not flicker while it follows the selection.
+    function setHtml(html) {
+      if (html === lastHtml) return false;
+      lastHtml = html;
+      document.getElementById("inspectorOut").innerHTML = html;
+      return true;
+    }
+
+    function renderPosteriorSVG(pred) {
+      if (!pred || !pred.posterior_grid || !pred.posterior_density || pred.posterior_grid.length < 4) return "";
+      const xs = pred.posterior_grid;
+      const ys = pred.posterior_density;
+      const W = 274, H = 114, pL = 10, pR = 10, pT = 15, pB = 20;
+      const minX = xs[0], maxX = xs[xs.length - 1], maxY = Math.max(...ys, 1e-6);
+      const sx = (x) => pL + ((x - minX) / Math.max(maxX - minX, 1e-6)) * (W - pL - pR);
+      const sy = (y) => H - pB - (y / maxY) * (H - pT - pB);
+
+      let areaD = `M ${sx(xs[0]).toFixed(1)} ${sy(0).toFixed(1)} `;
+      let lineD = "";
+      xs.forEach((x, i) => {
+        areaD += `L ${sx(x).toFixed(1)} ${sy(ys[i]).toFixed(1)} `;
+        lineD += `${i === 0 ? "M" : "L"} ${sx(x).toFixed(1)} ${sy(ys[i]).toFixed(1)} `;
+      });
+      areaD += `L ${sx(xs[xs.length - 1]).toFixed(1)} ${sy(0).toFixed(1)} Z`;
+
+      let tail = "", marker = "";
+      if (pred.available_supply !== null && pred.available_supply !== undefined) {
+        const sup = pred.available_supply;
+        const mx = Math.max(pL, Math.min(W - pR, sx(sup)));
+        const tPts = xs.map((x, i) => [x, ys[i]]).filter(([x]) => x >= sup);
+        if (tPts.length >= 2) {
+          let td = `M ${sx(tPts[0][0]).toFixed(1)} ${sy(0).toFixed(1)} `;
+          tPts.forEach(([x, y]) => { td += `L ${sx(x).toFixed(1)} ${sy(y).toFixed(1)} `; });
+          td += `L ${sx(tPts[tPts.length - 1][0]).toFixed(1)} ${sy(0).toFixed(1)} Z`;
+          tail = `<path d="${td}" fill="rgba(220,38,38,0.28)" />`;
+        }
+        marker = `<line x1="${mx}" y1="${pT - 3}" x2="${mx}" y2="${H - pB}" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+                  <text x="${Math.min(W - 58, Math.max(pL, mx - 20))}" y="${pT - 4}" font-size="9.5" font-weight="700" fill="#dc2626">Stock=${fmt(sup)}</text>`;
+      } else if (pred.observed_value !== null && pred.observed_value !== undefined) {
+        const obs = pred.observed_value;
+        const mx = Math.max(pL, Math.min(W - pR, sx(obs)));
+        marker = `<line x1="${mx}" y1="${pT - 3}" x2="${mx}" y2="${H - pB}" stroke="#d97706" stroke-width="2" stroke-dasharray="3,2"/>
+                  <text x="${Math.min(W - 68, Math.max(pL, mx - 24))}" y="${pT - 4}" font-size="9.5" font-weight="700" fill="#b45309">Actual=${fmt(obs)}</text>`;
+      }
+      const q50x = pred.q50 !== null ? sx(pred.q50) : null;
+      return `<svg width="${W}" height="${H}" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:6px;margin-top:5px;">
+        <path d="${areaD}" fill="rgba(124,58,237,0.14)" />
+        ${tail}
+        <path d="${lineD}" fill="none" stroke="#6d28d9" stroke-width="2" />
+        ${q50x !== null ? `<line x1="${q50x}" y1="${pT}" x2="${q50x}" y2="${H - pB}" stroke="#4c1d95" stroke-width="1.4"/>` : ""}
+        ${marker}
+        <text x="${pL}" y="${H - 5}" font-size="9" fill="#64748b">low ${fmt(pred.q10)}</text>
+        <text x="${W/2 - 24}" y="${H - 5}" font-size="9" font-weight="700" fill="#4c1d95">mid ${fmt(pred.q50)}</text>
+        <text x="${W - 66}" y="${H - 5}" font-size="9" fill="#64748b">high ${fmt(pred.q90)}</text>
+      </svg>`;
+    }
+
+    const ORIGIN = {
+      stored: "Stored answer, no model call",
+      live_kv: "Live, warm TabPFN-4 cache",
+      live_fit: "Live, first fit",
+    };
+
+    function renderPayload(snap) {
+      if (snap.raw_copilot) {
+        const r = snap.raw_copilot;
+        setHtml(`<div class="card" style="background:#fff1f2;border-color:#fecdd3;">
+          <div class="card-title">Language model only</div>
+          <div style="font-weight:700;color:#be123c;">Guess: ${esc(r.cell_value)}</div>
+          <div style="margin-top:4px;line-height:1.4;">${esc(r.explanation)}</div>
+          <div style="margin-top:5px;font-size:10px;color:#64748b;">It sees the first 12 rows of the table, without SQL or TabPFN.</div></div>`);
+        return;
+      }
+      if (!snap.response) return showMessage(snap.message || "Select a =TINSEL() cell.");
+      const resp = snap.response, pred = snap.selected_prediction, route = resp.route.route;
+      const bCls = route === "lookup" ? "b-lookup" : route === "ambiguous" ? "b-amb"
+        : pred && pred.verdict_badge === "HIGH RISK" ? "b-risk" : pred && pred.verdict_badge === "SAFE" ? "b-safe" : "b-pred";
+
+      let html = snap.is_latest ? `<div style="font-size:10px;color:#64748b;margin-bottom:4px;">Latest result (${esc(snap.cell_a1 || "")})</div>` : "";
+      html += `<div class="card"><div class="card-title">1. Why this route</div>
+        <div style="margin-bottom:5px;"><span class="badge ${bCls}">${esc(resp.badge)}</span></div>
+        <div style="line-height:1.4;color:#1e293b;">${esc(resp.route.reason)}</div>`;
+      const opts = (resp.status_code === "#CLARIFY?" && resp.route.clarify_options) || [];
+      if (opts.length) {
+        html += `<div style="margin-top:6px;font-size:10px;font-weight:700;color:#92400e;">Pick one, it goes into the cell:</div>`;
+        html += opts.map((o, i) => `<button class="clarify-chip" data-idx="${i}">${esc(o.label)}</button>`).join("");
+      }
+      html += `</div>`;
+
+      if (route === "lookup" && resp.route.sql_query) {
+        html += `<div class="card"><div class="card-title">2. SQL that read the sheet</div>
+          <div class="sql-box">${esc(resp.route.sql_query)}</div>
+          <div style="margin-top:5px;font-weight:700;color:#1d4ed8;">Answer: ${esc(resp.headline_value)}</div></div>`;
+      }
+      if (!pred && route !== "lookup" && !opts.length) {
+        html += `<div class="card"><div style="line-height:1.4;">${esc(resp.summary_text)}</div></div>`;
+      }
+      if (pred) {
+        html += `<div class="card"><div class="card-title">2. ${esc(pred.entity_label)}</div>
+          <div style="font-weight:700;color:#1e1b4b;">${esc(pred.display_value)}</div>${renderPosteriorSVG(pred)}`;
+        if ((pred.top_drivers || []).length) {
+          html += `<div class="card-title" style="margin-top:7px;">What moved this prediction</div>`;
+          html += pred.top_drivers.map((d) =>
+            `<div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0;border-bottom:1px dashed #f1f5f9;">
+              <span><b>${esc(d.feature)}</b> = ${esc(d.feature_value)}</span>
+              <span style="font-family:monospace;color:${d.importance >= 0 ? "#6d28d9" : "#0284c7"};">${d.importance >= 0 ? "+" : ""}${fmt(d.importance)}</span></div>`
+          ).join("");
+        }
+        html += `</div>`;
+      }
+      if (resp.warning_triangles && resp.warning_triangles.length) {
+        html += `<div class="warn-box"><strong>⚠ Checks</strong><br/>${resp.warning_triangles.map(esc).join("<br/>")}</div>`;
+      }
+      if (resp.preflight && resp.holdout) {
+        const pf = resp.preflight, ho = resp.holdout;
+        const cell = (l, v) => `<div class="kv"><div class="kv-l">${l}</div><div class="kv-v">${v}</div></div>`;
+        html += `<div class="card"><div class="card-title">3. Can you trust it?</div><div class="kv-grid">
+          ${cell("Learned from", fmt(pf.n_train_rows) + " rows, " + pf.n_features_used + " cols")}
+          ${cell("TabPFN-4, " + esc(ho.primary_metric), fmt(ho.tabpfn_primary))}
+          ${cell("LightGBM", fmt(ho.gbdt_primary))}
+          ${cell("Simple baseline", fmt(ho.baseline_primary))}
+          </div><div style="margin-top:5px;font-size:10px;color:#64748b;">Error on rows held back from training. ${esc(ORIGIN[resp.origin] || "")}</div></div>`;
+      }
+      if (!setHtml(html)) return;
+      document.querySelectorAll(".clarify-chip").forEach((btn) =>
+        btn.addEventListener("click", () => insert("TINSEL", opts[Number(btn.dataset.idx)].rewritten_question, "sheet"))
+      );
+    }
+
+    function refreshInspector() {
+      if (busy) return;
+      busy = true;
+      google.script.run
+        .withFailureHandler((e) => { busy = false; showMessage(e.message); })
+        .withSuccessHandler(async (ctx) => {
+          try {
+            backendUrl = ctx.backendUrl;
+            const tab = ctx.sheetName + "|" + presetKey(ctx);
+            if (tab !== lastTab) { lastTab = tab; renderQuickPresets(ctx); }
+            const r = await fetch(backendUrl + "/api/gsheets/inspect", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                sheet_name: ctx.sheetName, cell_a1: ctx.cellA1, question: ctx.question,
+                row_scoped: ctx.rowScoped, headers: ctx.headers, active_row: ctx.activeRow,
+              }),
+            });
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            renderPayload(await r.json());
+          } catch (e) {
+            showMessage("No connection to the backend. Is `uv run tinsel-sheets` running? Then check Tinsel → Set backend URL.");
+          } finally { busy = false; }
+        })
+        .getActiveSelectionContext();
+    }
+
+    document.getElementById("btnInspect").addEventListener("click", refreshInspector);
+    document.getElementById("btnAuto").addEventListener("click", (e) => {
+      autoFollow = !autoFollow;
+      e.currentTarget.classList.toggle("active", autoFollow);
+    });
+    refreshInspector();
+    setInterval(() => { if (autoFollow) refreshInspector(); }, 3000);
+  </script>
+</body>
+</html>
