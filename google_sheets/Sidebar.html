@@ -291,7 +291,7 @@
                   <text x="${Math.min(W - 68, Math.max(pL, mx - 24))}" y="${pT - 4}" font-size="9.5" font-weight="700" fill="#b45309">Actual=${fmt(obs)}</text>`;
       }
       const q50x = pred.q50 !== null ? sx(pred.q50) : null;
-      return `<svg width="${W}" height="${H}" style="display:block;background:#fff;border:1px solid #e2e8f0;border-radius:6px;margin-top:5px;">
+      return `<svg viewBox="0 0 ${W} ${H}" style="display:block;box-sizing:border-box;width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:6px;margin-top:5px;">
         <path d="${areaD}" fill="rgba(124,58,237,0.14)" />
         ${tail}
         <path d="${lineD}" fill="none" stroke="#6d28d9" stroke-width="2" />
@@ -390,7 +390,7 @@
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 sheet_name: ctx.sheetName, cell_a1: ctx.cellA1, question: ctx.question,
-                row_scoped: ctx.rowScoped, headers: ctx.headers, active_row: ctx.activeRow,
+                row_scoped: ctx.rowScoped, mode: ctx.mode, headers: ctx.headers, active_row: ctx.activeRow,
               }),
             });
             if (!r.ok) throw new Error("HTTP " + r.status);

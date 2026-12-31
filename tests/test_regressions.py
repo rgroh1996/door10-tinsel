@@ -141,6 +141,15 @@ def test_sidebar_shows_the_same_answer_as_the_cell(bridge):
     assert snap["response"]["scalar_value"] == cell == 14052
 
 
+def test_sidebar_tells_tinsel_and_copilot_raw_cells_apart(bridge):
+    q = "How many wooden items were sold from 12 to 25 November 2011?"
+    ask = {"question": q, "sheet_name": "Holiday_Warehouse", "headers": WH_COLS}
+    for mode in ("tinsel", "copilot_raw"):
+        bridge.evaluate_formula(GSheetsFormulaRequest(**ask, mode=mode))
+    assert "response" in bridge.inspect_for_sidebar(GSheetsInspectRequest(**ask))
+    assert "raw_copilot" in bridge.inspect_for_sidebar(GSheetsInspectRequest(**ask, mode="copilot_raw"))
+
+
 def test_sidebar_explains_a_cell_inside_a_filled_block(bridge):
     rows = rows_of(OPEN[WH_COLS].head(4))
     ask_sheet(bridge, RISK, rows)

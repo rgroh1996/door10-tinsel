@@ -177,6 +177,7 @@ function getActiveSelectionContext() {
     }),
     question: m ? m[1].replace(/""/g, '"') : null,
     rowScoped: Boolean(m && m[2]),
+    mode: /^=\s*COPILOT_RAW/i.test(formula) ? "copilot_raw" : "tinsel",
   };
 }
 

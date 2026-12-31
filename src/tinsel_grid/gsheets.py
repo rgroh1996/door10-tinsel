@@ -56,6 +56,7 @@ class GSheetsInspectRequest(BaseModel):
     cell_a1: str = ""
     question: str | None = None
     row_scoped: bool = False
+    mode: str = "tinsel"  # which formula the cell holds; both can ask the same question
     headers: list[Any] = Field(default_factory=list)
     active_row: list[Any] | None = None
 
@@ -332,7 +333,8 @@ class GSheetsBridge:
     def _remember(self, req: GSheetsFormulaRequest, q: str, payload: dict[str, Any], row: list[Any] | None) -> None:
         snap = {"updated_at": time.time(), "sheet_name": req.sheet_name, "cell_a1": req.cell_a1, "question": q, **payload}
         width = len(row) if row is not None else 0
-        for key in ((req.sheet_name, q.lower(), width, _sig(row or [])), (req.sheet_name, "", width, _sig(row or []))):
+        sig = _sig(row or [])
+        for key in ((req.sheet_name, req.mode, q.lower(), width, sig), (req.sheet_name, "", "", width, sig)):
             self._snapshots[key] = snap
             self._snapshots.move_to_end(key)
         while len(self._snapshots) > 5_000:
@@ -342,14 +344,15 @@ class GSheetsBridge:
     def inspect_for_sidebar(self, req: GSheetsInspectRequest) -> dict[str, Any]:
         """Explain the selected cell. Never triggers a new prediction, so live polling is free."""
         q = clean_question(req.question or "").lower()
+        mode = req.mode if q else ""
         if q and not req.row_scoped:
-            hit = self._snapshots.get((req.sheet_name, q, 0, ()))
+            hit = self._snapshots.get((req.sheet_name, mode, q, 0, ()))
             if hit:
                 return hit
         elif req.active_row:
-            widths = {k[2] for k in self._snapshots if k[0] == req.sheet_name and k[2]}
+            widths = {k[3] for k in self._snapshots if k[0] == req.sheet_name and k[3]}
             for w in sorted(widths, reverse=True):
-                hit = self._snapshots.get((req.sheet_name, q, w, _sig(req.active_row[:w])))
+                hit = self._snapshots.get((req.sheet_name, mode, q, w, _sig(req.active_row[:w])))
                 if hit:
                     return hit
         if not q and req.sheet_name in self._latest:

@@ -13,6 +13,10 @@ Short answers to "how exactly?" for the [README](README.md). All numbers come fr
    - **Drivers** show how the prediction moves when one value is swapped for values from other rows. They describe the model, not cause and effect.
 5. **Compare.** Every table gets a holdout test against LightGBM and a simple baseline. If TabPFN-4 barely beats the baseline, the cell says "weak signal".
 
+![A predicted distribution turned into a risk and into a price check](outputs/figures/2_inside_two_cells.png)
+
+The same five kinds of answers in the web app: [animation](outputs/tinsel_demo.gif).
+
 ## Speed
 
 Measured from the backend, without the trip through Google:

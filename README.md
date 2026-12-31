@@ -4,7 +4,19 @@
 
 Type a question into a Google Sheets cell. Tinsel decides whether the answer is **already in the table** or has to be **predicted**. Facts are read with SQL, predictions come from TabPFN-4, and unclear questions get a question back.
 
-![Five questions, five different kinds of answers](outputs/tinsel_demo.gif)
+**A fact is looked up.** The SQL is there to check.
+
+![Google Sheets: TINSEL answers 14052 with SQL, a language model alone guesses 3500](outputs/figures/sheet_1_lookup.png)
+
+**A forecast is predicted.** TabPFN-4 returns a full distribution, and Tinsel turns it into a risk.
+
+![Google Sheets: stockout risk for every item, with the predicted demand curve for one of them](outputs/figures/sheet_2_predict.png)
+
+**An unclear question gets a question back.**
+
+![Google Sheets: "best deals" has two meanings, one click picks one and fills in the list](outputs/figures/sheet_3_clarify.png)
+
+More in the [one-minute video](outputs/tinsel_demo.mp4): change a number and the forecast updates, or fill 40 rows with one formula.
 
 ## How it decides
 
@@ -20,8 +32,6 @@ A language model reads the question and the column names, picks one route and gi
 | "What is the NPS score?" | Not in this table | `#NO_DATA!` |
 
 Before each TabPFN-4 call, Tinsel checks size, task type and token cost, and removes columns that give the answer away. A sidebar shows the route, the SQL or the predicted distribution, what moved the prediction, and the error on held-back rows.
-
-![A predicted distribution turned into a risk and into a price check](outputs/figures/2_inside_two_cells.png)
 
 ## Try it
 
