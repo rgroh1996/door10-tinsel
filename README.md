@@ -16,7 +16,7 @@ Type a question into a Google Sheets cell. Tinsel decides whether the answer is 
 
 ![Google Sheets: "best deals" has two meanings, one click picks one and fills in the list](outputs/figures/sheet_3_clarify.png)
 
-More in the [one-minute video](outputs/tinsel_demo.mp4): change a number and the forecast updates, or fill 40 rows with one formula.
+More in the [one-minute video](https://youtu.be/4mrpaRijRAQ): change a number and the forecast updates, or fill 40 rows with one formula.
 
 ## How it decides
 
